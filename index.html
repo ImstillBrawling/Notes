@@ -1,43 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Notes</title>
+  <title>My Music Player</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .song { cursor: pointer; margin: 10px 0; font-size: 18px; }
+    .song:hover { color: blue; }
+  </style>
 </head>
 <body>
-  <h1>Notes</h1>
-  <input id="searchBox" placeholder="Search music..." />
-  <button onclick="search()">Search</button>
 
-  <div id="results"></div>
+<h1>My Music Player</h1>
 
-  <iframe id="player" style="display:none;" width="0" height="0"></iframe>
+<!-- Song list -->
+<div class="song" onclick="playSong('dQw4w9WgXcQ')">Song 1 – Example</div>
+<div class="song" onclick="playSong('3JZ_D3ELwOQ')">Song 2 – Example</div>
+<div class="song" onclick="playSong('Zi_XLOBDo_Y')">Song 3 – Example</div>
+
+<!-- Player -->
+<div id="playerContainer" style="margin-top:20px;">
+  <iframe id="player" width="560" height="315"
+    src=""
+    frameborder="0"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
 
 <script>
-async function search() {
-  const q = document.getElementById("searchBox").value;
-  const url = `https://api.soundcloud.com/tracks?q=${encodeURIComponent(q)}&client_id=YOUR_CLIENT_ID`;
-
-  const res = await fetch(url);
-  const tracks = await res.json();
-
-  const resultsDiv = document.getElementById("results");
-  resultsDiv.innerHTML = "";
-
-  tracks.forEach(track => {
-    const btn = document.createElement("button");
-    btn.textContent = track.title;
-    btn.onclick = () => play(track.permalink_url);
-    resultsDiv.appendChild(btn);
-  });
-}
-
-function play(trackUrl) {
-  const player = document.getElementById("player");
-  player.src =
-    "https://w.soundcloud.com/player/?url=" +
-    encodeURIComponent(trackUrl) +
-    "&auto_play=true";
+function playSong(videoId) {
+  document.getElementById("player").src =
+    "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
 }
 </script>
+
 </body>
 </html>
