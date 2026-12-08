@@ -1,36 +1,57 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Music Player</title>
+  <title>YouTube Music Style Player</title>
   <style>
     body { font-family: Arial; padding: 20px; }
-    .song { cursor: pointer; margin: 10px 0; font-size: 18px; }
-    .song:hover { color: blue; }
+    #results div { cursor: pointer; margin: 10px 0; }
+    #results div:hover { color: blue; }
   </style>
 </head>
 <body>
 
-<h1>My Music Player</h1>
+<h1>YouTube Music Style Player</h1>
 
-<!-- Song list -->
-<div class="song" onclick="playSong('dQw4w9WgXcQ')">Song 1 – Example</div>
-<div class="song" onclick="playSong('3JZ_D3ELwOQ')">Song 2 – Example</div>
-<div class="song" onclick="playSong('Zi_XLOBDo_Y')">Song 3 – Example</div>
+<input id="searchBox" placeholder="Search for a song..." />
+<button onclick="search()">Search</button>
 
-<!-- Player -->
-<div id="playerContainer" style="margin-top:20px;">
-  <iframe id="player" width="560" height="315"
-    src=""
-    frameborder="0"
-    allow="autoplay; encrypted-media"
-    allowfullscreen>
-  </iframe>
-</div>
+<div id="results"></div>
+
+<iframe id="player" width="560" height="315"
+  src=""
+  frameborder="0"
+  allow="autoplay; encrypted-media"
+  allowfullscreen>
+</iframe>
 
 <script>
-function playSong(videoId) {
+async function search() {
+  const q = document.getElementById("searchBox").value;
+
+  const url =
+    `https://youtube.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodeURIComponent(q)}&maxResults=10&key=AIzaSyBTP8DRjsHe_w-EDJvto5tcBgiy9OK_OPI;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const resultsDiv = document.getElementById("results");
+  resultsDiv.innerHTML = "";
+
+  data.items.forEach(item => {
+    const videoId = item.id.videoId;
+    const title = item.snippet.title;
+
+    const div = document.createElement("div");
+    div.textContent = title;
+    div.onclick = () => play(videoId);
+
+    resultsDiv.appendChild(div);
+  });
+}
+
+function play(videoId) {
   document.getElementById("player").src =
-    "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+    `https://www.youtube.com/embed/${videoId}?autoplay=1`;
 }
 </script>
 
