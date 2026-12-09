@@ -1,38 +1,16 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>YouTube Music Style Player</title>
-  <style>
-    body { font-family: Arial; padding: 20px; }
-    #results div { cursor: pointer; margin: 10px 0; }
-    #results div:hover { color: blue; }
-  </style>
-</head>
-<body>
-
-<h1>YouTube Music Style Player</h1>
-
-<input id="searchBox" placeholder="Search for a song..." />
-<button onclick="search()">Search</button>
-
-<div id="results"></div>
-
-<iframe id="player" width="560" height="315"
-  src=""
-  frameborder="0"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
-</iframe>
-
 <script>
 async function search() {
   const q = document.getElementById("searchBox").value;
 
   const url =
-    `https://youtube.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodeURIComponent(q)}&maxResults=10&key=AIzaSyBTP8DRjsHe_w-EDJvto5tcBgiy9OK_OPI;
+    `https://youtube.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodeURIComponent(q)}&maxResults=10&key=AIzaSyBTP8DRjsHe_w-EDJvto5tcBgiy9OK_OPI`;
+
+  console.log("Fetching:", url);
 
   const res = await fetch(url);
   const data = await res.json();
+
+  console.log(data);
 
   const resultsDiv = document.getElementById("results");
   resultsDiv.innerHTML = "";
@@ -54,6 +32,3 @@ function play(videoId) {
     `https://www.youtube.com/embed/${videoId}?autoplay=1`;
 }
 </script>
-
-</body>
-</html>
